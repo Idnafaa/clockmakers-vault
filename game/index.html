@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+    <title>The Clockmaker's Vault — Escape Room</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141a2e'/%3E%3Ccircle cx='16' cy='17' r='10' fill='none' stroke='%23e8b64c' stroke-width='3'/%3E%3Cpath d='M16 17 L16 10 M16 17 L21 20' stroke='%23e8b64c' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main id="stage">
+      <canvas id="room" width="1280" height="720"></canvas>
+
+      <header id="hud">
+        <div id="title-chip">🕰 THE CLOCKMAKER'S VAULT</div>
+        <p id="objective">
+          Find a way out before the tower bell tolls.
+        </p>
+        <div id="timer" title="Time left">10:00</div>
+        <button
+          id="hint-btn"
+          title="Hint (H) — costs 30 seconds"
+        >
+          💡 Hint
+        </button>
+        <button id="sound-btn" title="Sound on/off">🔊</button>
+        <button id="restart-btn" title="Restart (R)">↻</button>
+      </header>
+
+      <div id="locks-bar" title="The vault door's three locks">
+        <span class="lock-chip" id="lock-pad">🔒 Brass padlock</span>
+        <span class="lock-chip" id="lock-key">🔢 Keypad</span>
+        <span class="lock-chip" id="lock-dial">☾ Star dial</span>
+      </div>
+
+      <button
+        class="nav-arrow"
+        id="nav-left"
+        title="West chamber (←)"
+      >
+        ‹
+      </button>
+      <button
+        class="nav-arrow"
+        id="nav-right"
+        title="East chamber (→)"
+      >
+        ›
+      </button>
+      <div id="room-name">Vault Door</div>
+      <div id="toast" role="status"></div>
+
+      <section id="panel" class="hidden">
+        <button id="panel-close" title="Close (Esc)">✕</button>
+        <h2 id="panel-title"></h2>
+        <div id="panel-body"></div>
+      </section>
+
+      <footer id="inventory">
+        <span id="inv-label">INVENTORY</span>
+        <div id="inv-slots"></div>
+        <span id="inv-hint">
+          click an item, then click where to use it
+        </span>
+      </footer>
+
+      <div id="overlay">
+        <div id="overlay-card">
+          <div id="overlay-kicker">
+            AN ESCAPE ROOM IN THREE CHAMBERS
+          </div>
+          <h1>The Clockmaker's<br />Vault</h1>
+          <p id="overlay-text">
+            Old Bram locked his workshop at midnight and vanished.
+            The vault door has <b>three locks</b> — a brass padlock,
+            a keypad, and a star dial. Every answer is hidden in
+            plain sight. You have <b>10 minutes</b> before the tower
+            bell tolls.
+          </p>
+          <button id="start-btn">▶ &nbsp;Enter the workshop</button>
+          <p id="overlay-controls">
+            Mouse: inspect &amp; use &nbsp;·&nbsp; ← → chambers
+            &nbsp;·&nbsp; H hint &nbsp;·&nbsp; Esc close
+            &nbsp;·&nbsp; R restart
+          </p>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
